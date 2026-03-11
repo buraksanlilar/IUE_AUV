@@ -1,0 +1,812 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the TyfTupURDF2
+
+PROTO TyfTupURDF2 [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "TyfTupURDF2"  # Is `Robot.name`.
+  field SFString controller "auv_controller"         # Is `Robot.controller`.
+  field  MFString    controllerArgs  []             # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""             # Is `Robot.customData`.
+  field SFBool supervisor TRUE          # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE           # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE          # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+  contactMaterial "water"
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Shape {
+        appearance DEF base_link_material PBRAppearance {
+          baseColor 0.698039 0.698039 0.698039
+          roughness 1.000000
+          metalness 0
+        }
+        geometry DEF base_link Mesh {
+          url "meshes/base_link.STL"
+        }
+      }
+      Solid {
+        translation -0.060918 -0.222280 0.108110
+        rotation 0.744849 0.651441 0.144310 3.157787
+        children [
+          Shape {
+            appearance DEF Servo_material PBRAppearance {
+              baseColor 0.792157 0.819608 0.933333
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF Servo Mesh {
+              url "meshes/Servo.STL"
+            }
+          }
+          Solid {
+            translation -0.003295 -0.013650 0.005900
+            children [
+              Shape {
+                appearance DEF Servo_Braket1_material PBRAppearance {
+                  baseColor 0.792157 0.819608 0.933333
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF Servo_Braket1 Mesh {
+                  url "meshes/Servo_Braket1.STL"
+                }
+              }
+            ]
+            name "Servo_Braket1"
+            }
+          Solid {
+            translation -0.003295 0.013650 0.005900
+            children [
+              Shape {
+                appearance DEF Servo_Braket2_material PBRAppearance {
+                  baseColor 0.792157 0.819608 0.933333
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF Servo_Braket2 Mesh {
+                  url "meshes/Servo_Braket2.STL"
+                }
+              }
+            ]
+            name "Servo_Braket2"
+            }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              position 1.000000
+              axis -1.000000 0.000000 0.000000
+              anchor -0.020795 0.005350 0.005900
+            }
+            device [
+              RotationalMotor {
+                name "Servo_Kol_revolute"
+                maxVelocity 0.2
+                minPosition 1.0
+                maxPosition 1.0
+                maxTorque 1.0
+              }
+              PositionSensor {
+                name "Servo_Kol_revolute_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation -0.020795 0.005350 0.005900
+              rotation -1.000000 0.000000 0.000000 1.000000
+              children [
+                Shape {
+                  appearance DEF Servo_kol_material PBRAppearance {
+                    baseColor 0.792157 0.819608 0.933333
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry DEF Servo_kol Mesh {
+                    url "meshes/Servo_kol.STL"
+                  }
+                }
+                Solid {
+                  translation 0.025915 0.011907 -0.001667
+                  children [
+                    Shape {
+                      appearance DEF Kol_Levha_material PBRAppearance {
+                        baseColor 0.792157 0.819608 0.933333
+                        roughness 1.000000
+                        metalness 0
+                      }
+                      geometry DEF Kol_Levha Mesh {
+                        url "meshes/Kol_Levha.STL"
+                      }
+                    }
+                    Solid {
+                      translation 0.002301 0.025424 -0.001966
+                      children [
+                        Shape {
+                          appearance DEF Levha_Kamera_material PBRAppearance {
+                            baseColor 0.898039 0.917647 0.929412
+                            roughness 1.000000
+                            metalness 0
+                          }
+                          geometry DEF Levha_Kamera Mesh {
+                            url "meshes/Levha_Kamera.STL"
+                          }
+                        }
+                      ]
+                      name "Levha_Kamera"
+                      }
+                  ]
+                  name "Kol_Levha"
+                  }
+              ]
+              name "Servo_kol"
+              }
+          }
+        ]
+        name "Servo"
+        }
+      Solid {
+        translation -0.070646 -0.215410 0.089935
+        rotation 0.744849 0.651441 0.144310 3.157787
+        children [
+          Shape {
+            appearance DEF Base_Servo1_material PBRAppearance {
+              baseColor 0.792157 0.819608 0.933333
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF Base_Servo1 Mesh {
+              url "meshes/Base_Servo1.STL"
+            }
+          }
+        ]
+        name "Base_Servo1"
+        }
+      Solid {
+        translation -0.044091 -0.219530 0.094740
+        rotation 0.744849 0.651441 0.144310 3.157787
+        children [
+          Shape {
+            appearance DEF Base_Servo2_material PBRAppearance {
+              baseColor 0.792157 0.819608 0.933333
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF Base_Servo2 Mesh {
+              url "meshes/Base_Servo2.STL"
+            }
+          }
+        ]
+        name "Base_Servo2"
+        }
+      Solid {
+        translation -0.088405 -0.202740 0.040719
+        rotation 0.744849 0.651441 0.144310 3.157787
+        children [
+          Shape {
+            appearance DEF Base_OnKapak_material PBRAppearance {
+              baseColor 0.792157 0.819608 0.933333
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF Base_OnKapak Mesh {
+              url "meshes/Base_OnKapak.STL"
+            }
+          }
+          Solid {
+            children [
+              Shape {
+                appearance DEF Base_OnKapak2_material PBRAppearance {
+                  baseColor 0.898039 0.917647 0.929412
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF Base_OnKapak2 Mesh {
+                  url "meshes/Base_OnKapak2.STL"
+                }
+              }
+              Solid {
+                translation 0.000000 0.047500 -0.157500
+                children [
+                  Shape {
+                    appearance DEF OnKapak_Kubbe_material PBRAppearance {
+                      baseColor 0.650000 0.650000 0.650000
+                      transparency 0.700000
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF OnKapak_Kubbe Mesh {
+                      url "meshes/OnKapak_Kubbe.STL"
+                    }
+                  }
+                ]
+                name "OnKapak_Kubbe"
+                }
+            ]
+            name "Base_OnKapak2"
+            }
+        ]
+        name "Base_OnKapak"
+        }
+      Solid {
+        translation -0.464570 -0.144290 -0.027336
+        rotation 0.744849 0.651441 0.144310 3.157787
+        children [
+          Shape {
+            appearance DEF Base_ArkaKapak_material PBRAppearance {
+              baseColor 0.898039 0.917647 0.929412
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF Base_ArkaKapak Mesh {
+              url "meshes/Base_ArkaKapak.STL"
+            }
+          }
+          Solid {
+            translation 0.000000 -0.042500 0.047808
+            children [
+              Shape {
+                appearance DEF ArkaKapak_AltKabuk_material PBRAppearance {
+                  baseColor 0.698039 0.698039 0.698039
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF ArkaKapak_AltKabuk Mesh {
+                  url "meshes/ArkaKapak_AltKabuk.STL"
+                }
+              }
+              Solid {
+                translation -0.188460 0.423460 -0.098808
+                children [
+                  Shape {
+                    appearance DEF On_Sol_Motor_material PBRAppearance {
+                      baseColor 0.749020 0.749020 0.749020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF On_Sol_Motor Mesh {
+                      url "meshes/On_Sol_Motor.STL"
+                    }
+                  }
+                  Solid {
+                    translation -0.049759 0.037385 -0.005000
+                    children [
+                      Shape {
+                        appearance DEF M3_material PBRAppearance {
+                          baseColor 0.792157 0.819608 0.933333
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry DEF M3 Mesh {
+                          url "meshes/M3.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis -0.707110 -0.707110 0.000000
+                          anchor 0.021920 0.021920 0.000000
+                        }
+                        device [
+                          RotationalMotor {
+                            name "S3_continuous"
+                            maxTorque 10000
+                          }
+                          PositionSensor {
+                            name "S3_continuous_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.021920 0.021920 0.000000
+                          children [
+                            Shape {
+                              appearance DEF S3_material PBRAppearance {
+                                baseColor 0.792157 0.819608 0.933333
+                                roughness 1.000000
+                                metalness 0
+                              }
+                              geometry DEF S3 Mesh {
+                                url "meshes/S3.STL"
+                              }
+                            }
+                            Solid {
+                              translation 0.024749 0.024749 0.000000
+                              children [
+                                Shape {
+                                  appearance DEF P3_material PBRAppearance {
+                                    baseColor 0.996078 0.870588 0.756863
+                                    roughness 1.000000
+                                    metalness 0
+                                  }
+                                  geometry DEF P3 Mesh {
+                                    url "meshes/P3.STL"
+                                  }
+                                }
+                              ]
+                              name "P3"
+                              }
+                          ]
+                          name "S3"
+                          }
+                      }
+                    ]
+                    name "M3"
+                    }
+                ]
+                name "On_Sol_Motor"
+                }
+              Solid {
+                translation 0.188460 0.423460 -0.098808
+                children [
+                  Shape {
+                    appearance DEF On_Sag_Motor_material PBRAppearance {
+                      baseColor 0.749020 0.749020 0.749020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF On_Sag_Motor Mesh {
+                      url "meshes/On_Sag_Motor.STL"
+                    }
+                  }
+                  Solid {
+                    translation 0.049759 0.037385 -0.005000
+                    children [
+                      Shape {
+                        appearance DEF M4_material PBRAppearance {
+                          baseColor 0.792157 0.819608 0.933333
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry DEF M4 Mesh {
+                          url "meshes/M4.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.707110 -0.707110 0.000000
+                          anchor -0.021920 0.021920 0.000000
+                        }
+                        device [
+                          RotationalMotor {
+                            name "S4_continuous"
+                            maxTorque 10000
+                          }
+                          PositionSensor {
+                            name "S4_continuous_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation -0.021920 0.021920 0.000000
+                          children [
+                            Shape {
+                              appearance DEF S4_material PBRAppearance {
+                                baseColor 0.792157 0.819608 0.933333
+                                roughness 1.000000
+                                metalness 0
+                              }
+                              geometry DEF S4 Mesh {
+                                url "meshes/S4.STL"
+                              }
+                            }
+                            Solid {
+                              translation -0.024749 0.024749 0.000000
+                              children [
+                                Shape {
+                                  appearance DEF P4_material PBRAppearance {
+                                    baseColor 0.996078 0.870588 0.756863
+                                    roughness 1.000000
+                                    metalness 0
+                                  }
+                                  geometry DEF P4 Mesh {
+                                    url "meshes/P4.STL"
+                                  }
+                                }
+                              ]
+                              name "P4"
+                              }
+                          ]
+                          name "S4"
+                          }
+                      }
+                    ]
+                    name "M4"
+                    }
+                ]
+                name "On_Sag_Motor"
+                }
+              Solid {
+                translation 0.210340 0.024655 -0.098808
+                children [
+                  Shape {
+                    appearance DEF Arka_Sag_Motor_material PBRAppearance {
+                      baseColor 0.749020 0.749020 0.749020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF Arka_Sag_Motor Mesh {
+                      url "meshes/Arka_Sag_Motor.STL"
+                    }
+                  }
+                  Solid {
+                    translation 0.037031 -0.050113 -0.005000
+                    children [
+                      Shape {
+                        appearance DEF M5_material PBRAppearance {
+                          baseColor 0.792157 0.819608 0.933333
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry DEF M5 Mesh {
+                          url "meshes/M5.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis -0.707110 -0.707110 0.000000
+                          anchor 0.021920 0.021920 0.000000
+                        }
+                        device [
+                          RotationalMotor {
+                            name "S5_countinuous"
+                            maxTorque 10000
+                          }
+                          PositionSensor {
+                            name "S5_countinuous_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.021920 0.021920 0.000000
+                          children [
+                            Shape {
+                              appearance DEF S5_material PBRAppearance {
+                                baseColor 0.792157 0.819608 0.933333
+                                roughness 1.000000
+                                metalness 0
+                              }
+                              geometry DEF S5 Mesh {
+                                url "meshes/S5.STL"
+                              }
+                            }
+                            Solid {
+                              translation 0.024749 0.024749 0.000000
+                              children [
+                                Shape {
+                                  appearance DEF P5_material PBRAppearance {
+                                    baseColor 0.996078 0.870588 0.756863
+                                    roughness 1.000000
+                                    metalness 0
+                                  }
+                                  geometry DEF P5 Mesh {
+                                    url "meshes/P5.STL"
+                                  }
+                                }
+                              ]
+                              name "P5"
+                              }
+                          ]
+                          name "S5"
+                          }
+                      }
+                    ]
+                    name "M5"
+                    }
+                ]
+                name "Arka_Sag_Motor"
+                }
+              Solid {
+                translation -0.210345 0.024655 -0.098808
+                children [
+                  Shape {
+                    appearance DEF Arka_Sol_Motor_material PBRAppearance {
+                      baseColor 0.749020 0.749020 0.749020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF Arka_Sol_Motor Mesh {
+                      url "meshes/Arka_Sol_Motor.STL"
+                    }
+                  }
+                  Solid {
+                    translation -0.037385 -0.049759 -0.005000
+                    children [
+                      Shape {
+                        appearance DEF M6_material PBRAppearance {
+                          baseColor 0.792157 0.819608 0.933333
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry DEF M6 Mesh {
+                          url "meshes/M6.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.707110 -0.707110 0.000000
+                          anchor -0.021920 0.021920 0.000000
+                        }
+                        device [
+                          RotationalMotor {
+                            name "S6_countunious"
+                            maxTorque 10000
+                          }
+                          PositionSensor {
+                            name "S6_countunious_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation -0.021920 0.021920 0.000000
+                          children [
+                            Shape {
+                              appearance DEF S6_material PBRAppearance {
+                                baseColor 0.792157 0.819608 0.933333
+                                roughness 1.000000
+                                metalness 0
+                              }
+                              geometry DEF S6 Mesh {
+                                url "meshes/S6.STL"
+                              }
+                            }
+                            Solid {
+                              translation -0.024749 0.024749 0.000000
+                              children [
+                                Shape {
+                                  appearance DEF P6_material PBRAppearance {
+                                    baseColor 0.996078 0.870588 0.756863
+                                    roughness 1.000000
+                                    metalness 0
+                                  }
+                                  geometry DEF P6 Mesh {
+                                    url "meshes/P6.STL"
+                                  }
+                                }
+                              ]
+                              name "P6"
+                              }
+                          ]
+                          name "S6"
+                          }
+                      }
+                    ]
+                    name "M6"
+                    }
+                ]
+                name "Arka_Sol_Motor"
+                }
+              Solid {
+                translation 0.155000 0.297435 -0.078808
+                children [
+                  Shape {
+                    appearance DEF Dikey_Sag_Motor_material PBRAppearance {
+                      baseColor 0.749020 0.749020 0.749020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF Dikey_Sag_Motor Mesh {
+                      url "meshes/Dikey_Sag_Motor.STL"
+                    }
+                  }
+                  Solid {
+                    translation 0.000000 -0.062435 -0.016000
+                    children [
+                      Shape {
+                        appearance DEF M7_material PBRAppearance {
+                          baseColor 0.792157 0.819608 0.933333
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry DEF M7 Mesh {
+                          url "meshes/M7.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.000000 0.000000 1.000000
+                          anchor 0.000000 0.000000 -0.031000
+                        }
+                        device [
+                          RotationalMotor {
+                            name "S7_contunious"
+                            maxTorque 10000
+                          }
+                          PositionSensor {
+                            name "S7_contunious_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.000000 0.000000 -0.031000
+                          children [
+                            Shape {
+                              appearance DEF S7_material PBRAppearance {
+                                baseColor 0.792157 0.819608 0.933333
+                                roughness 1.000000
+                                metalness 0
+                              }
+                              geometry DEF S7 Mesh {
+                                url "meshes/S7.STL"
+                              }
+                            }
+                            Solid {
+                              translation 0.000000 0.000000 -0.035000
+                              children [
+                                Shape {
+                                  appearance DEF P7_material PBRAppearance {
+                                    baseColor 0.996078 0.870588 0.756863
+                                    roughness 1.000000
+                                    metalness 0
+                                  }
+                                  geometry DEF P7 Mesh {
+                                    url "meshes/P7.STL"
+                                  }
+                                }
+                              ]
+                              name "P7"
+                              }
+                          ]
+                          name "S7"
+                          }
+                      }
+                    ]
+                    name "M7"
+                    }
+                ]
+                name "Dikey_Sag_Motor"
+                }
+              Solid {
+                translation -0.155000 0.297435 -0.078808
+                children [
+                  Shape {
+                    appearance DEF Dikey_Sol_Motor_material PBRAppearance {
+                      baseColor 0.749020 0.749020 0.749020
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF Dikey_Sol_Motor Mesh {
+                      url "meshes/Dikey_Sol_Motor.STL"
+                    }
+                  }
+                  Solid {
+                    translation 0.000000 -0.062435 -0.016000
+                    children [
+                      Shape {
+                        appearance DEF M8_material PBRAppearance {
+                          baseColor 0.792157 0.819608 0.933333
+                          roughness 1.000000
+                          metalness 0
+                        }
+                        geometry DEF M8 Mesh {
+                          url "meshes/M8.STL"
+                        }
+                      }
+                      HingeJoint {
+                        jointParameters HingeJointParameters {
+                          axis 0.000000 0.000000 1.000000
+                          anchor 0.000000 0.000000 -0.031000
+                        }
+                        device [
+                          RotationalMotor {
+                            name "S8_contunious"
+                            maxTorque 10000
+                          }
+                          PositionSensor {
+                            name "S8_contunious_sensor"
+                          }
+                        ]
+                        endPoint Solid {
+                          translation 0.000000 0.000000 -0.031000
+                          children [
+                            Shape {
+                              appearance DEF S8_material PBRAppearance {
+                                baseColor 0.792157 0.819608 0.933333
+                                roughness 1.000000
+                                metalness 0
+                              }
+                              geometry DEF S8 Mesh {
+                                url "meshes/S8.STL"
+                              }
+                            }
+                            Solid {
+                              translation 0.000000 0.000000 -0.035000
+                              children [
+                                Shape {
+                                  appearance DEF P8_material PBRAppearance {
+                                    baseColor 0.996078 0.870588 0.756863
+                                    roughness 1.000000
+                                    metalness 0
+                                  }
+                                  geometry DEF P8 Mesh {
+                                    url "meshes/P8.STL"
+                                  }
+                                }
+                              ]
+                              name "P8"
+                              }
+                          ]
+                          name "S8"
+                          }
+                      }
+                    ]
+                    name "M8"
+                    }
+                ]
+                name "Dikey_Sol_Motor"
+                }
+            ]
+            name "ArkaKapak_AltKabuk"
+            }
+          Solid {
+            translation 0.000000 -0.042500 -0.159808
+            children [
+              Shape {
+                appearance DEF ArkaKapak_UstKabuk_material PBRAppearance {
+                  baseColor 0.698039 0.698039 0.698039
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF ArkaKapak_UstKabuk Mesh {
+                  url "meshes/ArkaKapak_UstKabuk.STL"
+                }
+              }
+            ]
+            name "ArkaKapak_UstKabuk"
+            }
+        ]
+        name "Base_ArkaKapak"
+        }
+        Solid {
+  translation 0 0 0.3
+  children [
+    Transform {
+      translation 0 0 0.2
+      children [
+        Camera {
+          name "Test_Camera"
+          width 640
+          height 480
+          fieldOfView 1.0472
+          near 0.01
+        }
+      ]
+    }
+  ]
+  name "KameraBlock"
+}
+
+    ]
+    name IS name
+  
+    immersionProperties [
+      ImmersionProperties {
+        fluidName "fluid"
+        dragForceCoefficients 0.01 0 0
+        dragTorqueCoefficients 0.05 0 0
+        viscousResistanceForceCoefficient 400
+        viscousResistanceTorqueCoefficient 0.1
+      }
+    ]
+
+    physics Physics {
+      density 80
+      centerOfMass [0 0 -0.05]
+      damping Damping {
+        linear 0.8
+        angular 1.0
+      }
+    }
+
+    boundingObject Pose {
+      translation 0 0 -0.05
+      children [
+        Box {
+          size 1.2 0.6 0.25
+        }
+      ]
+    }
+  }
+}

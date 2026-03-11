@@ -1,0 +1,750 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/UnevenTerrain.proto"
+IMPORTABLE EXTERNPROTO "../protos/TyfTupURDF2.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.2611867950039067 -0.26601054411547836 -0.9279115521077289 4.799697210306648
+  position -14.069534110115711 -40.508572422310294 36.31948531640078
+}
+TyfTupURDF2 {
+  translation -2.87026 4.78015 10.4096
+  rotation 2.3097383315026096e-18 -2.360389558490135e-17 1 2.35619
+}
+DEF BALL_RED_1 Solid {
+  translation -2.9999999999999996 2.9999999999999996 10.053333333333333
+  rotation 1.2310665371340566e-16 2.855675979262717e-16 -1 0.7567867333978148
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.666667 0 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_1"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 6.599494411340477e-15
+  angularVelocity 1.5324314812630273e-14 1.5324314812630266e-14 -3.8291767691493316e-34
+}
+DEF BALL_RED_2 Solid {
+  translation 3.0000000000000018 2.999999999999998 10.053333333333333
+  rotation 7.84526079283503e-16 6.301179634374789e-16 -1 0.6532024024833528
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_2"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity -1.04335751194974e-14 1.0388613969836776e-14 -3.965636869832764e-29
+}
+DEF BALL_RED_3 Solid {
+  translation -3.0000000000000027 -3.0000000000000004 10.053333333333333
+  rotation -7.890827689157837e-16 4.120610552135126e-16 -1 0.7735237620268451
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_3"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity 8.014408943138945e-31 -1.0113537041283057e-14 -2.0216115731961287e-29
+}
+DEF BALL_RED_4 Solid {
+  translation 2.999999999999999 -3 10.053333333333333
+  rotation -3.65881204968058e-16 -1.9307465405948626e-15 -1 0.7786188698761846
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_4"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity -7.69065156327014e-15 1.294865714614137e-15 4.914049378299424e-29
+}
+DEF BALL_RED_5 Solid {
+  translation -17.99652552296305 22.98610209185243 10.053333333333335
+  rotation -8.710669689810466e-15 -5.848623565185853e-15 -1 0.3958719999998118
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_5"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity -6.441204513051725e-212 2.576481805220272e-211 1.2467730439734161e-14
+  angularVelocity -4.652607625916987e-14 2.960241517571622e-14 8.58466465731952e-28
+}
+DEF BALL_RED_6 Solid {
+  translation -11.985674364183122 23 10.053333333333333
+  rotation 1.1999367558556367e-15 1.4542805144819499e-15 1 2.5724010471374847
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_6"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity -2.6557766563511967e-211 3.5698438599115303e-224 -1.6498159650511012e-14
+  angularVelocity 1.5515038636811225e-14 9.597967855764987e-15 3.037995273623982e-28
+}
+Robot {
+  name "supervisor"
+  controller "buoy_controller"
+  supervisor TRUE
+}
+DEF BALL_RED_7 Solid {
+  translation -18.001828900156124 16.996297481023323 10.053333333333333
+  rotation 4.859752173413962e-15 -4.852967237889244e-15 -1 1.4267030710126682
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_7"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity -8.051199749679792e-213 5.754985764988966e-211 2.134616380495907e-14
+  angularVelocity 2.4585152609053764e-14 -2.7852451677762613e-14 -9.311853196858832e-28
+}
+DEF BALL_RED_8 Solid {
+  translation -11.993095207272592 17.017039006978354 10.053333333333333
+  rotation 4.679541516568276e-15 4.064755932466112e-16 -1 0.509245324250321
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_8"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity -1.033354706551717e-211 -2.560351300696011e-211 -2.2942635362453982e-14
+  angularVelocity 3.755503452959616e-14 5.870794157073779e-16 -7.47285623817483e-29
+}
+DEF BALL_RED_9 Solid {
+  translation -18.999999999999993 24.000000000000004 10.053333333333333
+  rotation 1.6359849342271125e-15 1.4084206688822555e-15 1 2.460838089460471
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_9"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity 1.4914468296799626e-13 2.1674856356201686e-14 2.7527871695208683e-27
+}
+DEF BALL_RED_10 Solid {
+  translation -10.999999999999996 24.00000000000001 10.053333333333333
+  rotation 5.5520628034962694e-15 3.3878369929904865e-15 1 0.6586248131676466
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_10"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity 2.0221378003068069e-13 -3.0239831276460247e-14 3.386893342280574e-27
+}
+DEF BALL_RED_11 Solid {
+  translation -18.99999999999999 16 10.053333333333333
+  rotation 9.116012513141728e-15 2.6656223681813148e-15 1 0.9990743269191027
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_11"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity -7.75885521440195e-14 -1.1094476636410856e-13 9.960848872757608e-28
+}
+DEF BALL_RED_12 Solid {
+  translation -11.000000000000009 16.00000000000002 10.053333333333333
+  rotation -1.3634729883473915e-13 6.299889613680242e-14 -1 0.04285814516905065
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_12"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity 1.598880980388164e-14 -7.418459034454357e-14 -1.768059746432675e-27
+}
+DEF BALL_RED_13 Solid {
+  translation -20.00347447703694 25.013897908147595 10.053333333333333
+  rotation 1.2804599860784627e-15 -2.061185551563e-15 -1 1.4006676459732215
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_13"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 6.441204513051725e-212 -2.576481805220272e-211 -4.436139390130543e-15
+  angularVelocity -7.030794597982982e-14 -9.578748162924862e-14 8.035399645209767e-28
+}
+DEF BALL_RED_14 Solid {
+  translation -10.014325635816931 24.99999999999997 10.053333333333333
+  rotation -2.2141359628192264e-15 1.4065294768069065e-15 1 1.2911416193254006
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_14"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 2.6557766563511967e-211 -3.5698438599115303e-224 6.599494411340477e-15
+  angularVelocity 2.0675099509429638e-14 2.2890399507745325e-14 3.0777538881629754e-28
+}
+DEF BALL_RED_15 Solid {
+  translation -19.998171099843876 15.003702518976615 10.053333333333333
+  rotation -3.3248956625900272e-15 1.6674795618723617e-15 -0.9999999999999999 0.9432036093152589
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_15"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 8.051199749679792e-213 -5.754985764988966e-211 -1.6498159650511012e-14
+  angularVelocity -4.542885505633585e-14 8.001037223915969e-14 1.6850633149259917e-28
+}
+DEF BALL_RED_16 Solid {
+  translation -10.00690479272739 14.982960993021644 10.053333333333331
+  rotation 2.2365200236234454e-16 -8.3889430292137905e-16 -1 1.7827435405033778
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0.776471 0.27451 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_16"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 1.033354706551717e-211 2.560351300696011e-211 2.6777270081682463e-14
+  angularVelocity 1.2476651316142607e-14 -9.421898339248088e-15 -9.724672169198874e-29
+}
+DEF BALL_RED_17 Solid {
+  translation -15.000000000000004 20 10.053333333333333
+  rotation -2.7402368920605736e-15 1.689534483815661e-14 -1 0.2663675603637502
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_17"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity 0 0 2.244206840833055e-14
+  angularVelocity -3.3414282466531745e-14 1.0180762330524575e-13 -6.404089175077893e-28
+}
+DEF BALL_RED_18 Solid {
+  translation -0.0016542646588450377 -1.3334065912639223e-15 10.053333333333333
+  rotation -1.0662742291357272e-20 -1.0496680194463854e-20 1 1.5864922832759203
+  children [
+    DEF BallShape Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+        metalness 0
+      }
+      geometry Capsule {
+        height 0.4
+        radius 0.1
+      }
+    }
+  ]
+  name "BALL_RED_18"
+  immersionProperties [
+    ImmersionProperties {
+      fluidName "fluid"
+    }
+  ]
+  boundingObject Capsule {
+    height 0.4
+    radius 0.1
+    subdivision 16
+  }
+  physics Physics {
+    density 400
+    centerOfMass [
+      0 0 -1
+    ]
+    damping Damping {
+      linear 0.5
+      angular 0.5
+    }
+  }
+  linearVelocity -6.906011951112331e-199 -9.80856952813434e-211 1.1306266310155809e-14
+  angularVelocity -4.813731616071897e-31 1.243738764310325e-18 1.9622806964361455e-48
+}
+UnevenTerrain {
+  translation 0 0 -9.02
+  size 1000 1000 0.1
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+DEF WATER Fluid {
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.0156863 0.0627451 0.721569
+        transparency 0.1
+        roughness 1
+        metalness 0
+      }
+      geometry DEF WATER_BOX Box {
+        size 1000 1000 20
+      }
+    }
+  ]
+  viscosity 0.01
+  boundingObject USE WATER_BOX
+  locked TRUE
+}

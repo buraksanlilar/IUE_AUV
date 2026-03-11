@@ -1,0 +1,774 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/UnevenTerrain.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidPipe.proto"
+IMPORTABLE EXTERNPROTO "../protos/TyfTupURDF2.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.2655889927534701 0.2089902337624538 -0.9411618187751308 1.8413088875605452
+  position 5.829780846457785 65.33533087470097 49.33378167527977
+}
+DEF TyfTupURDF2 TyfTupURDF2 {
+  hidden linearVelocity_0 0 0 2.6831486533505774e-14
+  hidden position_1_0 1.0000617586444727
+  hidden rotation_4 -1 0 0 1.0000616692375055
+  hidden position_15_0 -6.926049011275726e-05
+  hidden rotation_16 0.7071067811865476 0.7071067811865476 0 6.953363385900855e-05
+  hidden position_19_0 2.3458218289920456e-05
+  hidden rotation_20 0.7071067811865476 -0.7071067811865476 0 2.407979699181857e-05
+  hidden position_23_0 -6.939742390882631e-05
+  hidden rotation_24 0.7071067811865476 0.7071067811865476 0 6.967056999110967e-05
+  hidden position_27_0 2.3454784085066862e-05
+  hidden rotation_28 0.7071067811865475 -0.7071067811865475 0 2.407490926018141e-05
+  hidden position_31_0 6.659596350862027e-05
+  hidden rotation_32 0 0 1 6.714951323800439e-05
+  hidden position_35_0 6.651834768799705e-05
+  hidden rotation_36 0 0 1 6.706948923668256e-05
+  translation -8.11334 0.798247 10.155000000000003
+  rotation -1.1416802203923782e-18 -2.3540674184555046e-18 0.9999999999999999 2.4674900492087914
+  controllerArgs [
+    ""
+  ]
+}
+UnevenTerrain {
+  translation 0 0 -9.02
+  size 1000 1000 0.1
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+DEF WATER Fluid {
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.0117647 0.572549 1
+        transparency 0.7
+        roughness 1
+        metalness 0
+      }
+      geometry DEF WATER_BOX Box {
+        size 1000 1000 20
+      }
+    }
+  ]
+  viscosity 0.01
+  boundingObject USE WATER_BOX
+  locked TRUE
+}
+DEF TRIANGLE Solid {
+  translation -19.5856 -0.939986 -8.125
+  rotation 0.1294059768312854 0.1294109768303902 -0.9831108239848371 0.0681496
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.145098 0.333333 0.0431373
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -1 -0.667 0
+            1 -0.667 0
+            0 1.333 0
+          ]
+        }
+        coordIndex [
+          0, 1, 2, -1
+        ]
+      }
+    }
+  ]
+  name "üçgen"
+}
+Robot {
+  name "manager"
+  controller "pipe_controller"
+  supervisor TRUE
+}
+DEF PIPE_1 SolidPipe {
+  translation 51.1951 166.689 -6.91622
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_2 SolidPipe {
+  translation 48.0403 153.54 -6.7233
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(3)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_3 SolidPipe {
+  translation 44.8283 165.584 -6.62297
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(4)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_4 SolidPipe {
+  translation 40.3951 159.417 -6.6782
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(5)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_5 SolidPipe {
+  translation 36.1424 155.976 -6.71011
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(6)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_6 SolidPipe {
+  translation 32.596 163.022 -6.65257
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(7)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_7 SolidPipe {
+  translation 29.2128 172.523 -6.57405
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(9)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_8 SolidPipe {
+  translation 26.7608 165.797 -6.95832
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(10)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_9 SolidPipe {
+  translation 24.1151 160.157 -6.71375
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(11)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_10 SolidPipe {
+  translation 22.0322 155.076 -7.02886
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(12)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_11 SolidPipe {
+  translation 20.4403 161.003 -6.6723
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(13)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_12 SolidPipe {
+  translation 18.5037 162.024 -6.98313
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(14)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_13 SolidPipe {
+  translation 17.7126 183.936 -6.51078
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(15)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_14 SolidPipe {
+  translation 13.0018 173.66 -6.60105
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(16)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_15 SolidPipe {
+  translation 9.81247 156.146 -7.05011
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(17)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_16 SolidPipe {
+  translation 10.7573 169.628 -6.98777
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(18)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_17 SolidPipe {
+  translation 12.6841 172.469 -6.67952
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(19)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_18 SolidPipe {
+  translation 16.2793 166.143 -6.73096
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(8)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF CIRCLE Solid {
+  translation -15.3551 -10.376 -8.3726
+  rotation 0.7303949975713058 0.6830249977288194 -5.987119980091753e-07 -3.1291153071795863
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.0313726 0.784314 0.305882
+      }
+      geometry Cylinder {
+        height 0.1
+      }
+    }
+  ]
+  name "daire"
+}
+DEF PIPE_19 SolidPipe {
+  translation 18.3534 167.385 -7.02681
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(1)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF HEXAGON Solid {
+  translation -23.96 6.85 -8.34
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.14902 1 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            1 0 0
+            0.5 0.866 0
+            -0.5 0.866 0
+            -1 0 0
+            -0.5 -0.866 0
+            0.5 -0.866 0
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, 4, 5, -1
+        ]
+      }
+    }
+  ]
+  name "altıgen"
+}
+DEF RECTANGLE Solid {
+  translation -26.3565 3.76642 -8.31807
+  rotation 0.6063956683632094 0.5622656924978203 0.5622646924983672 2.06646
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -2 0 1
+            2 0 1
+            2 0 -1
+            -2 0 -1
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, -1
+        ]
+      }
+    }
+  ]
+  name "dikdörtgen"
+}
+DEF PIPE_20 SolidPipe {
+  translation 15.3294 155.993 -6.85175
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(2)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_21 SolidPipe {
+  translation 11.5665 159.812 -6.82164
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(20)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_22 SolidPipe {
+  translation 23.4497 158.732 -6.7984
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(30)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_23 SolidPipe {
+  translation 21.3099 156.936 -7.09885
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(23)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_24 SolidPipe {
+  translation 10.6828 155.294 -6.89577
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(29)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_25 SolidPipe {
+  translation 26.4196 155.383 -6.92925
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(28)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_26 SolidPipe {
+  translation 25.4384 166.84 -7.08628
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(27)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_27 SolidPipe {
+  translation 10.2134 174.242 -7.01132
+  rotation 0.9830283853544465 0.09150264217693983 0.15900459132386266 -1.59
+  name "pipe(26)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_28 SolidPipe {
+  translation 23.1822 162.749 -6.83231
+  rotation -0.5998411560960845 -0.5657691472295585 0.5657701472298188 2.04586
+  name "pipe(25)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_29 SolidPipe {
+  translation 22.7325 150.809 -7.44178
+  rotation 0.9831057034540546 0.09151977239379515 0.1585159521849352 -1.5878353071795859
+  name "pipe(24)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_30 SolidPipe {
+  translation 23.0067 154.871 -7.40686
+  rotation 0.9831057034540546 0.09151977239379515 0.1585159521849352 -1.5878353071795859
+  name "pipe(22)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF PIPE_31 SolidPipe {
+  translation 23.0496 155.495 -7.40155
+  rotation 0.9831057034540546 0.09151977239379515 0.1585159521849352 -1.5878353071795859
+  name "pipe(21)"
+  height 4
+  radius 0.2
+  appearance PBRAppearance {
+    baseColor 0 0 0
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/tagged_wall.jpg"
+      ]
+    }
+    roughness 0.5
+    metalness 0
+  }
+}
+DEF SQUARE Solid {
+  translation -18.1016 -6.99701 -7.96733
+  rotation 0.7303949975713058 0.6830249977288194 -5.987119980091753e-07 -3.1291153071795863
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.0313726 0.784314 0.305882
+      }
+      geometry Box {
+        size 2 2 0.1
+      }
+    }
+  ]
+  name "kare"
+}
+DEF TRAPEZOID Solid {
+  translation -28.78 8.57463e-06 -8.41
+  rotation 1 0 0 -1.5707953071795862
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -2 0 -1
+            2 0 -1
+            1 0 1
+            -1 0 1
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, -1
+        ]
+      }
+    }
+  ]
+  name "yamuk"
+}
+DEF PENTAGON Solid {
+  translation -22.69 9.42003 -8.07
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            0 0 1
+            0.9511 0 0.309
+            0.5878 0 -0.809
+            -0.5878 0 -0.809
+            -0.9511 0 0.309
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, 4, -1
+        ]
+      }
+    }
+  ]
+  name "beşgen"
+}
+DEF DIAMOND Solid {
+  translation -22.16 2.89479e-05 -7.88
+  rotation 1 0 0 1.5708
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0 1 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            0 0 1
+            1 0 0
+            0 0 -1
+            -1 0 0
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, -1
+        ]
+      }
+    }
+  ]
+  name "elmas"
+}
