@@ -24,6 +24,7 @@ IUE AUV takımının **TEKNOFEST İnsansız Su Altı Sistemleri Yarışması** i
 8. [Testler](#8-testler)
 9. [Bilinen sınırlamalar ve yol haritası](#9-bilinen-sınırlamalar-ve-yol-haritası)
 10. [Değişiklik geçmişi (yeniden yapılandırma)](#10-değişiklik-geçmişi-yeniden-yapılandırma)
+11. [Lisans](#11-lisans)
 
 ---
 
@@ -33,6 +34,7 @@ IUE AUV takımının **TEKNOFEST İnsansız Su Altı Sistemleri Yarışması** i
 IUE_AUV/
 ├── README.md                         ← bu doküman
 ├── requirements.txt                  ← Python bağımlılıkları
+├── LICENSE                           ← AGPL-3.0
 ├── .gitignore
 │
 ├── docs/
@@ -308,6 +310,8 @@ Tkinter penceresine değerler girilip **Çiz**'e basılınca 3B sahne çizilir v
 
 İki dünya da aynı araç modelini (`TyfTupURDF2`) kullanır: URDF'den dönüştürülmüş gövde, **6 sürekli dönen itki motoru** (`S3`–`S8`), servo ile döndürülen kamera kolu (`Servo_Kol_revolute`) ve `Test_Camera` adlı ön kamera. Araç `supervisor TRUE` ile tanımlıdır ve `WATER` (`Fluid`) düğümü içinde yüzer.
 
+> **Araç 3B modelleri:** PROTO dosyası gövde parçalarını `protos/meshes/*.STL` yolundan yükler (ör. `base_link.STL`, `S3.STL`…`S8.STL`, `P3.STL`…`P8.STL`). STL dosyaları depoda yoktur; aracın görünmesi için URDF dışa aktarımındaki `meshes/` klasörünü her iki dünyanın `protos/` klasörüne kopyalayın. Mesh'ler olmadan simülasyon çalışır ama araç gövdesi görünmez.
+
 Her dünya aynı desenle çalışır:
 
 ```
@@ -428,6 +432,7 @@ python tests/test_core.py      # ya da: pytest tests/
 - **Görüntü işleme ile araç bağlı değil.** `auv_controller` şu an yalnızca kamerayı gösterir; `line_follow.steer` ve `shape_detect.classify_shape` fonksiyonları doğrudan çağrılabilecek şekilde ayrıldı.
 - **Hidrodinamik yok.** Araç modeli akıntı, atalet ve sürüklenme içermez; gerçek araçta `WaypointController` kazançları (`KP`, `KD`) ve `XY_TOLERANCE` sahada yeniden ayarlanmalıdır.
 - **Sabit derinlikler.** Webots'ta şamandıra `z = 10.5`, boru `z = -8`, şekil `z = -7.7` değerleri dünyaya göre koda gömülüdür; dünya değişirse güncellenmelidir.
+- **Araç STL mesh'leri depoda yok** (bkz. §6).
 - **Kontur sınıflandırıcı** tek, belirgin şekilli kırpıntılar için tasarlandı; karmaşık arka planda ilk (en büyük) kontur şekil olmayabilir.
 
 ---
@@ -456,6 +461,16 @@ Depo "final" yapıya getirilirken dosyalar `git mv` ile taşındı (geçmiş kor
 - **Şekil sınıflandırıcı** `circle.jpg` ve `hexagon.jpg` test görsellerinde gri tonda kontrast olmadığı için `Bilinmiyor` dönüyordu → kanal bazlı Canny.
 - **`pipe_controller`** `map_data.json` dosyasını çalışma dizinine göre arıyordu → dosya konumuna göre.
 - **`positions.json`** boştu ve ilk açılışta JSON hatası veriyordu → `[]`.
+
+---
+
+## 11. Lisans
+
+Bu proje **GNU Affero General Public License v3.0** (AGPL-3.0) ile lisanslanmıştır, tam metin [`LICENSE`](LICENSE) dosyasındadır.
+
+Bu lisansın seçilme nedeni, görüntü işleme modülünün ve `vision/models/` altındaki modellerin AGPL-3.0 lisanslı [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) kullanmasıdır. Projeyi kullanabilir, değiştirebilir ve dağıtabilirsiniz. Değiştirilmiş bir sürümü dağıtırsanız ya da ağ üzerinden hizmet olarak sunarsanız, kaynak kodunu aynı lisansla açmanız gerekir.
+
+`webots/*/protos/TyfTupURDF2.proto` dosyaları kendi başlıklarında belirtildiği gibi Apache License 2.0'dır.
 
 ---
 
