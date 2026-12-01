@@ -1,0 +1,7 @@
+# Navigasyon, planlama, testler
+numpy>=1.24
+matplotlib>=3.7
+# Görüntü işleme (Webots controller'ları da kullanır)
+opencv-python>=4.8
+# YOLOv8 — modeller ultralytics 8.2.103 ile eğitildi
+ultralytics>=8.2

@@ -5,7 +5,7 @@ import json
 supervisor = Supervisor()
 timestep = int(supervisor.getBasicTimeStep())
 
-json_file = "map_data.json"
+json_file = os.path.join(os.path.dirname(__file__), "map_data.json")
 last_modified_time = os.path.getmtime(json_file)
 
 rotation_a = [0.983, 0.0915, 0.159, -1.59]

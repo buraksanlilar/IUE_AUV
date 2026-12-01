@@ -28,7 +28,7 @@ class Point3D:
         ax.set_xlabel('X Eksen', fontsize=12)
         ax.set_ylabel('Y Eksen', fontsize=12)
         ax.set_zlabel('Z Eksen', fontsize=12)
-        ax.set_zlim(-20, 0)  # Z eksenini -5 ile 5 arasında göster
+        ax.set_zlim(-20, 0)  # derinlik ekseni: 0 = yüzey, negatif = su altı
         # Legend ayarları
         ax.legend(
             loc='upper center',
@@ -147,6 +147,7 @@ def draw_plot():
         interval=int(speed_scale.get()),  # Animasyon hızını kaydırıcıdan al
         repeat=False
     )
+    plot_frame.ani = ani  # referans tut: yoksa animasyon çöp toplayıcıya gider ve oynamaz
 
     canvas.draw()
 

@@ -3,7 +3,7 @@ TEKNOFEST 2026 - İnsansız Su Altı Sistemleri Yarışması
 İleri Kategori: Otonom Navigasyon, İntikal ve Kontrollü Alan Geçişi
 
 Görev akışı:
-  1. INIT              : 5 sn bekle (thruster kapalı)
+  1. INIT              : CONFIG.INIT_WAIT_SEC kadar bekle (thruster kapalı)
   2. DIVE              : Hedef derinliğe dal
   3. TRANSIT_TO_BUOY   : Şamandıranın güvenlik çemberine kadar ilerle
   4. ORBIT             : Çemberin TAM DIŞINDAN bir tur at  ← asla içine girme!
@@ -15,7 +15,7 @@ Kurulum:
     pip install matplotlib numpy
 
 Kullanım:
-    python auv_navigation.py
+    python navigation/mission2_buoy_orbit.py
 
 Tüm parametreler → CONFIG sınıfı
 """
@@ -169,6 +169,15 @@ def norm_angle(a: float) -> float:
     return a
 
 
+def exit_clear(n, e, buoy, end) -> bool:
+    """
+    Orbit'ten bitişe düz çıkış güvenli mi?
+    Çember üzerindeki (n, e) noktasından bitişe giden doğrultunun radyal bileşeni
+    >= 0 ise (dışa veya teğet), düz hat güvenlik çemberine girmez.
+    """
+    return (end[0] - n) * (n - buoy[0]) + (end[1] - e) * (e - buoy[1]) >= 0.0
+
+
 def build_orbit_waypoints(buoy_n, buoy_e, approach_bearing,
                            radius, n_points, direction) -> List[Waypoint]:
     """
@@ -295,6 +304,7 @@ class MissionManager:
         self._state_start = 0.0
         self._orbit_wps:  List[Waypoint] = []
         self._orbit_idx   = 0
+        self._lap_done    = False
         self._ctrl        = WaypointController()
 
         # Koordinat dönüşümü
@@ -391,6 +401,11 @@ class MissionManager:
         elif self.state == State.ORBIT:
             if self._orbit_idx >= len(self._orbit_wps):
                 log.info("Orbit tamamlandı.")
+                self._lap_done  = True
+                self._orbit_idx = 1   # wps[0] == wps[-1]; çıkış açısına kadar dönmeye devam
+
+            if self._lap_done and exit_clear(pose.north, pose.east, self._buoy, self._end):
+                log.info("Çıkış: bitiş hattı güvenlik çemberini kesmiyor.")
                 self._transition(State.TRANSIT_TO_END)
             else:
                 wp = self._orbit_wps[self._orbit_idx]
@@ -403,13 +418,6 @@ class MissionManager:
 
                 if dist2d((pose.north, pose.east), (wp.north, wp.east)) < CONFIG.XY_TOLERANCE:
                     self._orbit_idx += 1
-
-                # ── GÜVENLİK KONTROLÜ ─────────────────────────────────────
-                d_buoy = dist2d((pose.north, pose.east), self._buoy)
-                if d_buoy < CONFIG.ORBIT_RADIUS - 0.5:
-                    self.safety_violations += 1
-                    log.warning("⚠ GÜVENLİK İHLALİ! d=%.2f m (min %.1f m)",
-                                d_buoy, CONFIG.ORBIT_RADIUS)
 
         # ── TRANSIT_TO_END ───────────────────────────────────────────────────
         elif self.state == State.TRANSIT_TO_END:
@@ -435,6 +443,13 @@ class MissionManager:
         # ── DONE / ABORT ─────────────────────────────────────────────────────
         elif self.state in (State.DONE, State.ABORT):
             self.vehicle.all_stop()
+
+        # ── GÜVENLİK KONTROLÜ (her durumda) ─────────────────────────────────
+        d_buoy = dist2d((pose.north, pose.east), self._buoy)
+        if d_buoy < CONFIG.ORBIT_RADIUS - 0.5:
+            self.safety_violations += 1
+            log.warning("⚠ GÜVENLİK İHLALİ! %s d=%.2f m (min %.1f m)",
+                        self.state.name, d_buoy, CONFIG.ORBIT_RADIUS)
 
         # Fizik adımı
         self.vehicle.step(dt)
@@ -650,7 +665,7 @@ def run_animated_simulation():
         auv_head.set_UVC(np.array([math.sin(yr)]), np.array([math.cos(yr)]))
 
         # ── Güvenlik flaşı ───────────────────────────────────────────────────
-        if d_buoy < CONFIG.ORBIT_RADIUS - 0.5 and state == State.ORBIT:
+        if d_buoy < CONFIG.ORBIT_RADIUS - 0.5:
             _flash[0] += 1
             a = 0.25 + 0.20 * math.sin(_flash[0] * 0.6)
             safety_circ.set_alpha(a)
@@ -791,6 +806,18 @@ def show_route_preview():
                                 lw=1.8, mutation_scale=18))
     ax.plot([start[1], owps[0].east], [start[0], owps[0].north],
             "-", color="#22c55e", lw=1.5, alpha=0.8, label="Transit (gidiş)")
+
+    # Orbit çıkış noktası: tam turdan sonra bitiş hattı çemberi kesmeyen ilk WP
+    extra = []
+    for w in owps[1:]:
+        if exit_clear(w.north, w.east, buoy, end):
+            break
+        extra.append(w)
+    owps = owps + extra
+    if extra:
+        ax.plot([w.east for w in [owps[-len(extra) - 1]] + extra],
+                [w.north for w in [owps[-len(extra) - 1]] + extra],
+                "o-", color="#f97316", lw=1.6, markersize=5, alpha=0.85, zorder=4)
 
     # Transit: orbit çıkışı → bitiş
     ax.annotate("", xy=(end[1], end[0]),

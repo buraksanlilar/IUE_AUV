@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Webots kullanıcıya özel pencere/küçük resim dosyaları
+webots/**/worlds/.*.wbproj
+webots/**/worlds/.*.jpg
+
+# Çalışma çıktıları
+auv_route_preview.png
+*.avi
+runs/
